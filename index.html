@@ -1,0 +1,1491 @@
+<!doctype html>
+<html lang="hu">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AlkalMAzd">
+  <title>AlkalMAzd – Tanuld meg, alkalmazd ma!</title>
+  <style>
+    :root {
+      --ink: #172e35;
+      --muted: #52686a;
+      --paper: #f8f7f1;
+      --white: #fff;
+      --line: #dce1db;
+      --teal: #086858;
+      --lime: #d8f78b;
+      --dark: #153b39;
+      --orange: #f7d8a1;
+      --rad: 22px
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 95px
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif
+    }
+
+    a {
+      color: var(--teal);
+      text-underline-offset: 4px
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit
+    }
+
+    button,
+    .btn {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 12px 19px;
+      font-weight: 700;
+      text-decoration: none;
+      background: var(--teal);
+      color: white;
+      line-height: 1.35
+    }
+
+    button:hover,
+    .btn:hover {
+      filter: brightness(.93)
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid #d88a24;
+      outline-offset: 3px
+    }
+
+    .btn.secondary {
+      background: transparent;
+      color: var(--teal);
+      border-color: #a1bdb4
+    }
+
+    .wrap {
+      max-width: 1140px;
+      margin: auto;
+      padding: 0 28px
+    }
+
+    .top {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #f8f7f1f5;
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line)
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 74px
+    }
+
+    .logo {
+      font-weight: 850;
+      font-size: 26px;
+      letter-spacing: -1.6px;
+      color: var(--ink);
+      text-decoration: none
+    }
+
+    .logo span {
+      color: var(--teal)
+    }
+
+    nav {
+      display: flex;
+      gap: 26px;
+      align-items: center
+    }
+
+    nav a {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 650;
+      color: var(--ink)
+    }
+
+    nav a:hover {
+      color: var(--teal)
+    }
+
+    .hero {
+      padding: 65px 0 42px
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 42px;
+      align-items: center
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--teal);
+      display: flex;
+      gap: 8px;
+      align-items: center
+    }
+
+    .eyebrow:before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      background: var(--teal);
+      border-radius: 50%
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    p {
+      margin: 0
+    }
+
+    h1 {
+      font-size: clamp(43px, 6.1vw, 76px);
+      letter-spacing: -.065em;
+      line-height: 1.04;
+      margin: 17px 0 22px;
+      font-weight: 850
+    }
+
+    h1 em {
+      font-style: normal;
+      color: var(--teal)
+    }
+
+    .lead {
+      font-size: 19px;
+      color: var(--muted);
+      max-width: 590px
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 27px
+    }
+
+    .hero-art {
+      background: var(--dark);
+      border-radius: 28px;
+      overflow: hidden;
+      padding: 22px;
+      position: relative;
+      min-height: 330px;
+      display: flex;
+      align-items: center
+    }
+
+    .hero-art svg {
+      width: 100%;
+      height: auto
+    }
+
+    .hero-art .stamp {
+      position: absolute;
+      bottom: 15px;
+      right: 20px;
+      color: #c5ded5;
+      font-size: 11px;
+      letter-spacing: .07em
+    }
+
+    .strip {
+      display: flex;
+      gap: 25px;
+      align-items: center;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 16px 0;
+      margin-top: 38px;
+      color: var(--muted);
+      font-size: 14px
+    }
+
+    .strip b {
+      color: var(--ink)
+    }
+
+    .section {
+      padding: 52px 0
+    }
+
+    .section-title {
+      font-size: clamp(30px, 4vw, 43px);
+      letter-spacing: -.045em;
+      line-height: 1.15;
+      margin: 10px 0 12px
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 26px
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px
+    }
+
+    .post-card {
+      border: 1px solid var(--line);
+      border-radius: var(--rad);
+      overflow: hidden;
+      background: white;
+      display: flex;
+      flex-direction: column
+    }
+
+    .thumb {
+      height: 170px;
+      display: grid;
+      place-items: center;
+      overflow: hidden
+    }
+
+    .thumb svg {
+      width: 100%;
+      height: 100%
+    }
+
+    .thumb.audio {
+      background: #dceee6
+    }
+
+    .thumb.jpeg {
+      background: #f4dfbb
+    }
+
+    .card-content {
+      padding: 25px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start
+    }
+
+    .meta {
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-weight: 750;
+      color: var(--teal)
+    }
+
+    .card-content h3 {
+      font-size: 27px;
+      line-height: 1.2;
+      letter-spacing: -.035em;
+      margin: 10px 0
+    }
+
+    .card-content p {
+      color: var(--muted);
+      margin: 0 0 18px
+    }
+
+    .read {
+      margin-top: auto;
+      font-weight: 750;
+      text-decoration: none
+    }
+
+    .article {
+      margin: 24px 0 55px;
+      border-top: 1px solid var(--line);
+      padding-top: 45px
+    }
+
+    .article-head {
+      display: grid;
+      grid-template-columns: 1fr 210px;
+      gap: 20px;
+      align-items: end;
+      margin-bottom: 32px
+    }
+
+    .article-head h2 {
+      font-size: clamp(33px, 5vw, 53px);
+      line-height: 1.08;
+      letter-spacing: -.055em;
+      margin: 10px 0 15px
+    }
+
+    .article-head p {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 790px
+    }
+
+    .number {
+      font-size: 92px;
+      line-height: 1;
+      font-weight: 850;
+      letter-spacing: -.08em;
+      color: #d9e3da;
+      text-align: right
+    }
+
+    .article-body {
+      max-width: 850px;
+      margin: auto
+    }
+
+    .article-body h3 {
+      font-size: 25px;
+      letter-spacing: -.025em;
+      line-height: 1.25;
+      margin: 32px 0 12px
+    }
+
+    .article-body p {
+      margin: 0 0 16px
+    }
+
+    .article-body ul,
+    .article-body ol {
+      padding-left: 23px;
+      margin: 12px 0 20px
+    }
+
+    .article-body li {
+      margin: 7px 0
+    }
+
+    .callout {
+      border-left: 4px solid var(--teal);
+      background: #e7f0e9;
+      padding: 18px 22px;
+      border-radius: 0 12px 12px 0;
+      margin: 23px 0
+    }
+
+    .callout p:last-child {
+      margin-bottom: 0
+    }
+
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 23px 0
+    }
+
+    .step {
+      background: white;
+      border: 1px solid var(--line);
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.4
+    }
+
+    .step b {
+      display: block;
+      color: var(--teal);
+      font-size: 15px;
+      margin-bottom: 5px
+    }
+
+    .lab {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--rad);
+      padding: 24px;
+      margin: 26px 0;
+      box-shadow: 0 5px 20px #153b3908
+    }
+
+    .lab .meta {
+      display: flex;
+      gap: 8px;
+      align-items: center
+    }
+
+    .lab h4 {
+      font-size: 23px;
+      line-height: 1.2;
+      letter-spacing: -.025em;
+      margin: 8px 0 10px
+    }
+
+    .lab p {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 14px
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 16px 0
+    }
+
+    .control {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 14px;
+      font-weight: 650
+    }
+
+    .control output {
+      color: var(--teal);
+      font-variant-numeric: tabular-nums
+    }
+
+    input[type=range] {
+      width: 100%;
+      accent-color: var(--teal);
+      cursor: pointer
+    }
+
+    canvas {
+      display: block;
+      max-width: 100%;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      background: #f4f7f3
+    }
+
+    .graph {
+      background: #f5f8f5;
+      border: 1px solid #e3ebe3;
+      border-radius: 12px;
+      padding: 10px;
+      margin: 10px 0
+    }
+
+    .graph-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+      padding: 3px 4px 7px
+    }
+
+    .lab-status {
+      display: block;
+      background: #edf5ee;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      color: var(--dark);
+      margin-top: 12px
+    }
+
+    .lab-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 15px
+    }
+
+    .lab-actions button {
+      font-size: 14px;
+      padding: 9px 14px
+    }
+
+    .formula {
+      font: 600 16px/1.6 ui-monospace, SFMono-Regular, Consolas, monospace;
+      background: #eef2ec;
+      padding: 14px 18px;
+      border-radius: 10px;
+      overflow-wrap: anywhere;
+      margin: 16px 0
+    }
+
+    .fine {
+      font-size: 13px !important;
+      color: var(--muted)
+    }
+
+    .compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 18px 0
+    }
+
+    .compare figure {
+      margin: 0;
+      min-width: 0
+    }
+
+    .compare figcaption {
+      font-size: 13px;
+      font-weight: 650;
+      margin-bottom: 6px
+    }
+
+    .compare canvas {
+      aspect-ratio: 3/2;
+      object-fit: contain;
+      background: #e6e9e4
+    }
+
+    .statgrid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 12px 0
+    }
+
+    .stat {
+      padding: 12px;
+      background: #eff4ed;
+      border-radius: 10px;
+      min-width: 0
+    }
+
+    .stat small {
+      display: block;
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    .stat strong {
+      font-size: 21px;
+      letter-spacing: -.04em;
+      display: block;
+      font-variant-numeric: tabular-nums
+    }
+
+    .file {
+      font-size: 14px;
+      max-width: 100%;
+      padding: 5px 0
+    }
+
+    .matrixes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px
+    }
+
+    .matrix {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 2px
+    }
+
+    .cell {
+      aspect-ratio: 1.15;
+      display: grid;
+      place-items: center;
+      font-size: clamp(8px, 1.4vw, 13px);
+      border-radius: 2px;
+      font-variant-numeric: tabular-nums
+    }
+
+    .matrix-title {
+      font-size: 13px;
+      font-weight: 750;
+      margin: 8px 0
+    }
+
+    .sources {
+      font-size: 14px;
+      border-top: 1px solid var(--line);
+      padding-top: 15px;
+      margin-top: 24px;
+      color: var(--muted)
+    }
+
+    .sources a {
+      overflow-wrap: anywhere
+    }
+
+    .quiz {
+      background: #f4f0e2;
+      border-radius: 14px;
+      padding: 18px;
+      margin: 23px 0
+    }
+
+    .quiz h4 {
+      font-size: 17px;
+      margin-bottom: 9px
+    }
+
+    .quiz button {
+      font-size: 14px;
+      background: white;
+      color: var(--ink);
+      border: 1px solid #d9d3be;
+      padding: 9px 13px;
+      margin: 4px 4px 4px 0;
+      text-align: left
+    }
+
+    .quiz button.correct {
+      border-color: var(--teal);
+      background: #dcefe1
+    }
+
+    .quiz button.wrong {
+      border-color: #a44d35;
+      background: #f8e1d8
+    }
+
+    .quiz .answer {
+      font-size: 14px;
+      margin: 8px 0 0;
+      min-height: 1.5em
+    }
+
+    .feedback-grid {
+      display: grid;
+      grid-template-columns: .75fr 1.25fr;
+      gap: 35px;
+      align-items: start
+    }
+
+    .feedback-copy {
+      padding-top: 15px
+    }
+
+    .form-card {
+      padding: 25px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: var(--rad)
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 18px
+    }
+
+    .field label,
+    legend {
+      font-size: 14px;
+      font-weight: 750
+    }
+
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #b6c4bd;
+      border-radius: 9px;
+      background: white;
+      color: var(--ink)
+    }
+
+    fieldset {
+      border: 0;
+      margin: 0 0 18px;
+      padding: 0
+    }
+
+    .ratings {
+      display: flex;
+      gap: 8px;
+      margin: 8px 0
+    }
+
+    .ratings label {
+      flex: 1;
+      position: relative
+    }
+
+    .ratings input {
+      position: absolute;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      cursor: pointer
+    }
+
+    .ratings span {
+      display: block;
+      text-align: center;
+      border: 1px solid #c1cbc3;
+      border-radius: 9px;
+      padding: 9px;
+      font-weight: 700
+    }
+
+    .ratings input:checked+span {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal)
+    }
+
+    .ratings input:focus-visible+span {
+      outline: 3px solid #d88a24;
+      outline-offset: 2px
+    }
+
+    .rating-ends {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    .form-status {
+      font-size: 14px;
+      margin-top: 10px;
+      min-height: 20px
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      background: #e8eee5;
+      border-radius: var(--rad);
+      padding: 28px
+    }
+
+    .about p {
+      margin: 7px 0 0;
+      color: var(--muted)
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 26px 0 35px;
+      margin-top: 32px;
+      color: var(--muted);
+      font-size: 13px
+    }
+
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap
+    }
+
+    .privacy {
+      margin-top: 12px;
+      font-size: 13px
+    }
+
+    .privacy button {
+      font-size: 12px;
+      padding: 7px 10px;
+      background: transparent;
+      color: var(--teal);
+      border: 1px solid #a1bdb4
+    }
+
+    .privacy button:disabled {
+      opacity: .5;
+      cursor: default
+    }
+
+    .back {
+      display: inline-block;
+      font-size: 14px;
+      margin-bottom: 10px;
+      text-decoration: none;
+      font-weight: 650
+    }
+
+    .skip {
+      position: absolute;
+      left: -1000px
+    }
+
+    .skip:focus {
+      left: 10px;
+      top: 10px;
+      z-index: 100;
+      background: white;
+      padding: 10px
+    }
+
+    .hidden {
+      display: none !important
+    }
+
+    @media(max-width:760px) {
+      .wrap {
+        padding: 0 18px
+      }
+
+      .nav {
+        min-height: 66px;
+        gap: 8px
+      }
+
+      .logo {
+        font-size: 23px
+      }
+
+      nav {
+        gap: 12px
+      }
+
+      nav a {
+        font-size: 12px
+      }
+
+      .hero {
+        padding: 37px 0 20px
+      }
+
+      .hero-grid,
+      .cards,
+      .feedback-grid,
+      .about {
+        grid-template-columns: 1fr;
+        gap: 18px
+      }
+
+      .hero-art {
+        min-height: 220px
+      }
+
+      .hero-art svg {
+        max-height: 300px
+      }
+
+      .strip {
+        gap: 12px;
+        margin-top: 25px
+      }
+
+      .section {
+        padding: 35px 0
+      }
+
+      .article-head {
+        grid-template-columns: 1fr
+      }
+
+      .number {
+        display: none
+      }
+
+      .article {
+        padding-top: 32px;
+        margin-bottom: 35px
+      }
+
+      .lab {
+        padding: 15px
+      }
+
+      .pipeline {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .controls {
+        gap: 12px
+      }
+
+      .statgrid {
+        gap: 5px
+      }
+
+      .stat {
+        padding: 8px
+      }
+
+      .stat strong {
+        font-size: 17px
+      }
+
+      .matrixes {
+        gap: 8px
+      }
+
+      .cell {
+        font-size: 9px
+      }
+
+      .form-card {
+        padding: 18px
+      }
+    }
+
+    @media(max-width:360px) {
+      .nav {
+        flex-wrap: wrap;
+        padding: 9px 0
+      }
+
+      .controls {
+        grid-template-columns: 1fr
+      }
+
+      .matrixes {
+        grid-template-columns: 1fr
+      }
+
+      .cell {
+        font-size: 12px
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior: auto
+      }
+    }
+  </style>
+</head>
+
+<body><a class="skip" href="#main">Ugrás a tartalomra</a>
+  <header class="top">
+    <div class="wrap nav"><a class="logo" href="#kezdolap">Alkal<span>MA</span>zd<span>.</span></a>
+      <nav aria-label="Fő navigáció"><a href="#kezdolap">Kezdőlap</a><a href="#blog">Blog</a><a
+          href="#visszajelzes">Visszajelzés</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <section id="kezdolap" class="hero">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow">Egyetemi matek, a való életben</div>
+            <h1>Tanuld meg,<br>alkalmazd <em>ma!</em></h1>
+            <p class="lead">Ha te is gondolkodtál már azon, hogy „ezt mégis mire fogom használni?”, jó helyen jársz.</p>
+            <div class="actions"><a class="btn" href="#blog">Fedezd fel a cikkeket →</a><a class="btn secondary"
+                href="#rolam">Mi ez az oldal?</a></div>
+          </div>
+          <div class="hero-art" aria-hidden="true"><svg viewBox="0 0 440 320" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <path d="M24 0H0V24" fill="none" stroke="#ffffff" stroke-opacity=".11" />
+                </pattern>
+              </defs>
+              <rect x="1" y="1" width="438" height="318" rx="17" fill="url(#grid)" stroke="#71948a"
+                stroke-opacity=".45" /><text x="24" y="36" fill="#c9e6d9" font-size="11" font-family="monospace"
+                letter-spacing="1.5">01 / A HANG MINTÁZATA</text>
+              <path
+                d="M24 103 Q38 103 48 73T72 103T96 133T120 103T144 73T168 103T192 133T216 103T240 73T264 103T288 133T312 103T336 73T360 103T384 133T408 103"
+                stroke="#d8f78b" stroke-width="3" fill="none" />
+              <path
+                d="M24 103 Q30 72 36 103T48 103T60 103T72 103T84 103T96 103T108 103T120 103T132 103T144 103T156 103T168 103T180 103T192 103T204 103T216 103T228 103T240 103T252 103T264 103T276 103T288 103T300 103T312 103T324 103T336 103T348 103T360 103T372 103T384 103T396 103T408 103"
+                stroke="#a3c9b8" stroke-opacity=".55" fill="none" />
+              <path d="M24 162H416" stroke="#71948a" /><text x="24" y="188" fill="#c9e6d9" font-size="11"
+                font-family="monospace" letter-spacing="1.5">02 / A KÉP MINTÁZATA</text>
+              <g transform="translate(24 205)">
+                <rect width="90" height="90" rx="8" fill="#efc477" />
+                <path d="M0 72L25 28 45 64 66 40 90 76V90H0" fill="#558b71" />
+                <circle cx="68" cy="22" r="11" fill="#fff1bd" />
+                <path d="M0 72L25 28 45 64 66 40 90 76" fill="none" stroke="#e8efd9" stroke-width="2" />
+              </g><text x="135" y="254" fill="#d8f78b" font-size="24">→</text>
+              <g transform="translate(174 205)" stroke="#153b39" stroke-width="1">
+                <rect width="90" height="90" rx="8" fill="#bdd5a4" />
+                <path d="M0 18H90M0 36H90M0 54H90M0 72H90M18 0V90M36 0V90M54 0V90M72 0V90" opacity=".55" />
+                <rect x="1" y="1" width="17" height="17" fill="#f2d48a" />
+                <rect x="19" y="19" width="17" height="17" fill="#789e7b" />
+                <rect x="37" y="37" width="17" height="17" fill="#386d60" />
+                <rect x="55" y="55" width="17" height="17" fill="#e4ecbe" />
+              </g><text x="285" y="254" fill="#d8f78b" font-size="24">→</text>
+              <g transform="translate(325 213)" fill="#d8f78b">
+                <rect width="12" height="72" rx="3" />
+                <rect x="18" y="24" width="12" height="48" rx="3" opacity=".75" />
+                <rect x="36" y="49" width="12" height="23" rx="3" opacity=".55" />
+                <rect x="54" y="59" width="12" height="13" rx="3" opacity=".35" />
+              </g>
+            </svg><span class="stamp">ELMÉLET → GYAKORLAT</span></div>
+        </div>
+        <div class="strip"><span>Hallgatói
+            szemmel, hallgatóknak</span><a href="#visszajelzes">Segíts a visszajelzéseddel a projektben</a></div>
+      </div>
+    </section>
+    <section id="blog" class="section">
+      <div class="wrap">
+        <div class="eyebrow">A blog</div>
+        <h2 class="section-title">Hétköznapi technológiák a színfalak mögött</h2>
+        <p class="section-sub">Nem kell hozzá előre tudnod minden képletet. A lényeg, hogy értsd, mi történik.</p>
+        <div class="cards">
+          <article class="post-card">
+            <div class="thumb audio"><svg viewBox="0 0 500 170" aria-hidden="true">
+                <path d="M0 85H500" stroke="#91b6a7" stroke-dasharray="5 5" />
+                <g fill="#19735f">
+                  <rect x="55" y="65" width="9" height="40" rx="4" />
+                  <rect x="72" y="48" width="9" height="74" rx="4" />
+                  <rect x="89" y="30" width="9" height="110" rx="4" />
+                  <rect x="106" y="60" width="9" height="50" rx="4" />
+                  <rect x="123" y="18" width="9" height="134" rx="4" />
+                  <rect x="140" y="43" width="9" height="84" rx="4" />
+                  <rect x="157" y="65" width="9" height="40" rx="4" />
+                  <rect x="174" y="52" width="9" height="66" rx="4" />
+                </g>
+                <path d="M215 85H255M245 75L255 85 245 95" stroke="#19735f" stroke-width="2" fill="none" />
+                <g stroke="#19735f" stroke-width="2" fill="#19735f">
+                  <path d="M290 115L330 45 370 95 420 35 445 120" fill="none" stroke-dasharray="5 4" />
+                  <circle cx="290" cy="115" r="5" />
+                  <circle cx="330" cy="45" r="5" />
+                  <circle cx="370" cy="95" r="5" />
+                  <circle cx="420" cy="35" r="5" />
+                  <circle cx="445" cy="120" r="5" />
+                </g>
+              </svg></div>
+            <div class="card-content"><span class="meta">01 / Fourier-transzformáció · kb. 7 perc</span>
+              <h3>Hogy találja meg a Shazam a zenét pár másodperc alatt?</h3>
+              <p>A mikrofon csak egy hangjelet vesz fel. Hogyan lesz ebből egy felismerhető zenei ujjlenyomat?</p><a
+                class="read" href="#shazam">Elolvasom →</a>
+            </div>
+          </article>
+          <article class="post-card">
+            <div class="thumb jpeg"><svg viewBox="0 0 500 170" aria-hidden="true">
+                <g transform="translate(68 20)">
+                  <rect width="130" height="130" rx="10" fill="#e8ac62" />
+                  <circle cx="92" cy="33" r="18" fill="#fff2b6" />
+                  <path d="M0 104L38 44 68 85 94 58 130 106V130H0" fill="#498577" />
+                  <path d="M0 116L52 76 90 111 130 87V130H0" fill="#255d58" />
+                </g>
+                <path d="M225 85H269M259 75L269 85 259 95" stroke="#78562f" stroke-width="2" fill="none" />
+                <g transform="translate(297 20)">
+                  <rect width="130" height="130" rx="10" fill="#efc98b" />
+                  <path d="M0 78H26V52H52V78H78V52H104V78H130V130H0" fill="#589283" />
+                  <path d="M0 104H52V78H78V104H130V130H0" fill="#295e58" />
+                  <rect x="78" y="26" width="26" height="26" fill="#fff2b6" />
+                  <path d="M26 0V130M52 0V130M78 0V130M104 0V130M0 26H130M0 52H130M0 78H130M0 104H130" stroke="#fff"
+                    stroke-opacity=".38" />
+                </g>
+              </svg></div>
+            <div class="card-content"><span class="meta">02 / DCT · kb. 7 perc</span>
+              <h3>Mi történik egy képpel, amikor JPEG-be mented?</h3>
+              <p>Miért fér el ugyanaz a fotó sokkal kisebb helyen? Próbáld ki, meddig lehet tömöríteni anélkül, hogy
+                feltűnne.</p><a class="read" href="#jpeg">Elolvasom →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="wrap">
+      <article id="shazam" class="article"><a class="back" href="#blog">← Vissza a cikkekhez</a>
+        <div class="article-head">
+          <div>
+            <div class="meta">01 / Hang &amp; matematika</div>
+            <h2>Hogy találja meg a Shazam a zenét pár másodperc alatt?</h2>
+            <p>Fourier-transzformáció, hang-ujjlenyomatok és egy kis adatbázis-logika. Sokkal közelebb áll a
+              tananyaghoz, mint gondolnád.</p>
+          </div>
+          <div class="number" aria-hidden="true">01.</div>
+        </div>
+        <div class="article-body">
+          <p>Ismerős, amikor szól egy szám valahol, tetszik, de fogalmad sincs, mi a címe? Előveszed a telefonod,
+            elindítod a Shazamot, és pár másodperc múlva már tudod, mit hallgatsz. Ami engem ebben igazán megfogott,
+            hogy a telefon nem úgy ismeri fel a dalt, ahogy mi: nem a szöveget figyeli, és nem is próbálja
+            végighallgatni a zenét.</p>
+          <p>Az eredeti, 2003-ban bemutatott Shazam-módszer (Wang, 2003) a hang jellegzetes mintázatát keresi. Nézzük
+            meg, mit jelent ez!</p>
+          <div class="pipeline">
+            <div class="step"><b>01 · Hang</b>Mikrofon és mintavétel</div>
+            <div class="step"><b>02 · Spektrum</b>Frekvenciák időben</div>
+            <div class="step"><b>03 · Ujjlenyomat</b>Jellegzetes pontpárok</div>
+            <div class="step"><b>04 · Találat</b>Egyezések az adatbázisban</div>
+          </div>
+          <h3>1. A hangból számok lesznek</h3>
+          <p>A hang a levegőben terjedő nyomásváltozás. A mikrofon ezt elektromos jellé alakítja, a digitális eszköz
+            pedig rendszeres időközönként megméri a jel értékét. Ezt hívjuk mintavételezésnek. Ha például
+            másodpercenként 44 100 mintát veszünk, akkor egy másodpercnyi, egycsatornás hangot 44 100 szám ír le.</p>
+          <p>Csakhogy egy valódi zeneszámban a dob, a basszus, az ének és más hangszerek jelei egyszerre vannak jelen. A
+            nyers számsorból nem könnyű megmondani, milyen hangok szólnak. Itt jön a képbe a Fourier-transzformáció.</p>
+          <h3>2. A Fourier-transzformáció – amit órán tanultunk</h3>
+          <p>Gondolj egy zenekarra. Ha egyszerre szól több hangszer, a mikrofon a hangok összegét méri. A
+            Fourier-transzformáció segít megállapítani, milyen frekvenciákból áll össze a jel, és melyek milyen erősen
+            vannak jelen. A frekvencia azt adja meg, hogy egy rezgés másodpercenként hányszor ismétlődik (Hz).</p>
+          <div class="formula">x(t) = A₁·sin(2πf₁t) + A₂·sin(2πf₂t)</div>
+          <p>Itt a két szinuszhullámot összeadjuk. Az A az amplitúdó, az f a frekvencia, a t az idő. Ha csak az
+            összegüket látod, elsőre nehéz megmondani, melyik két rezgés alkotja. A frekvenciatartományban viszont két
+            jellegzetes csúcs jelenhet meg.</p>
+          <div class="lab" id="wave-lab">
+            <div class="meta">Kísérlet 01 / Próbáld ki</div>
+            <h4>Keverj össze két hangot!</h4>
+            <p>Mozgasd a csúszkákat. A felső ábrán az összegzett hullámot, alul az abból kiszámított
+              frekvenciaspektrumot látod. A második hangot le is halkíthatod.</p>
+            <div class="controls"><label class="control" for="f1">Első hang: <output id="f1v">220 Hz</output><input
+                  id="f1" type="range" min="110" max="550" step="10" value="220"></label><label class="control"
+                for="f2">Második hang: <output id="f2v">440 Hz</output><input id="f2" type="range" min="110" max="880"
+                  step="10" value="440"></label><label class="control" for="amp">Második hang erőssége: <output
+                  id="ampv">60%</output><input id="amp" type="range" min="0" max="100" value="60"></label><label
+                class="control" for="noise">Háttérzaj: <output id="noisev">0%</output><input id="noise" type="range"
+                  min="0" max="100" value="0"></label></div>
+            <div class="graph">
+              <div class="graph-label">IDŐTARTOMÁNY · a jel első 30 ms-a</div><canvas id="wave" width="720" height="190"
+                aria-label="Összetett hanghullám grafikonja"></canvas>
+            </div>
+            <div class="graph">
+              <div class="graph-label">FREKVENCIATARTOMÁNY · DFT-amplitúdó</div><canvas id="spectrum" width="720"
+                height="190" aria-label="A hang diszkrét Fourier-spektruma"></canvas>
+            </div>
+            <div class="lab-actions"><button id="listen" type="button">▶ Hang lejátszása (1 mp)</button><button
+                type="button" class="btn secondary" id="wave-reset">Alaphelyzet</button></div><span class="lab-status"
+              id="wave-result" aria-live="polite"></span>
+            <p class="fine" style="margin-top:10px">A demó szintetikus jelet használ, 4 kHz-es mintavétellel és 0,1
+              másodperces ablakkal. A spektrumot közvetlen diszkrét Fourier-transzformációval számítja ki.</p>
+          </div>
+          <p>A valódi zenében folyamatosan változnak a frekvenciák, ezért a felvételt rövid szakaszokra osztják, és
+            szakaszonként elemzik. Ha ezeket egymás mellé tesszük, megkapjuk a spektrogramot: vízszintesen az idő,
+            függőlegesen a frekvencia, a színek pedig a jel erősségét mutatják. A rövid időablakos Fourier-elemzés neve
+            STFT.</p>
+          <h3>3. A hang-ujjlenyomat: egy zene saját mintázata</h3>
+          <p>Nem kell a spektrogram minden egyes pontját eltárolni. A Wang-féle algoritmus a helyileg erős
+            frekvenciacsúcsokat választja ki, amelyek együtt egy csillagtérképre emlékeztető mintázatot alkotnak. A
+            pontokból párokat készít: egy kiindulási pont frekvenciáját, egy másik pont frekvenciáját és a köztük eltelt
+            időt egy kereshető azonosítóba, úgynevezett hash-be kódolja.</p>
+          <div class="formula">ujjlenyomat = hash(f₁, f₂, Δt)</div>
+          <p>A hash itt nem titkosítás, hanem gyorsan kereshető kulcs. Az adatbázisban a kulcshoz a zeneszám azonosítója
+            és a kiindulási pont időbeli helye is tartozik. Egyetlen egyezés nem sokat mond; a sok, egymással
+            következetes egyezés viszont már nagyon hasznos.</p>
+          <h3>4. A találat: nem kell a szám elejétől felvenni</h3>
+          <p>Ha a refrénnél indítod a felvételt, az időpontok eltolódnak a teljes dalhoz képest. Viszont az egyező
+            pontpárok közötti időköz változatlan marad. A kereső ezért megvizsgálja, hogy egy zeneszámhoz tartozó
+            egyezések nagy része ugyanazt az időbeli eltolást jelzi-e. Ha igen, jó eséllyel megtalálta a felvett
+            részletet.</p>
+          <div class="lab">
+            <div class="meta">Kísérlet 02 / Próbáld ki</div>
+            <h4>Találd meg a részlet helyét!</h4>
+            <p>Az alsó ábra egy rövid hangrészlet frekvenciacsúcsait mutatja, néhány zavaró ponttal. Állítsd az
+              időeltolást úgy, hogy minél több pont essen egybe a felső ábra pontjaival.</p><label class="control"
+              for="offset">A részlet kezdete: <output id="offsetv">0 mp</output><input type="range" id="offset" min="0"
+                max="8" step="0.5" value="0"></label>
+            <div class="graph"><canvas id="finger" width="720" height="330"
+                aria-label="Adatbázisbeli pontok és eltolható hangrészlet összehasonlítása"></canvas></div><span
+              class="lab-status" id="finger-result" aria-live="polite"></span>
+            <div class="lab-actions"><button type="button" id="auto-match">Automatikus keresés</button><button
+                type="button" class="btn secondary" id="new-match">Új minta</button></div>
+          </div>
+          <h3>5. Miért működik egy zajos helyen is?</h3>
+          <p>Egy beszélgetés vagy egy autó zaja új frekvenciákat adhat a felvételhez, de a zenéből gyakran elég sok
+            jellegzetes csúcs marad felismerhető. A hibás egyezések rendszerint nem ugyanazt az eltolást adják, míg a
+            helyesek egy helyen csoportosulnak. Persze ha a zene túl halk, a zaj túl erős, vagy a felvétel nem szerepel
+            az adatbázisban, akkor a felismerés sikertelen lehet. </p>
+          <div class="callout">
+            <p><strong>Amit ebből érdemes megjegyezni:</strong> a Fourier-transzformáció nem csak egy értelmetlen
+              képlet.
+              Egy bonyolult jelből olyan tulajdonságokat emel ki, amelyekkel gyorsan lehet keresni. A Shazam-szerű
+              megközelítésben ezt az idő-frekvencia elemzést adatbázis-kereséssel kombináljuk.</p>
+          </div>
+          <div class="quiz" data-quiz>
+            <h4>Gyors kérdés: miért nem gond, ha a refrén közepén indítjuk a felvételt?</h4><button type="button"
+              data-correct="false">Mert az algoritmus felismeri a dalszöveget.</button><button type="button"
+              data-correct="true">Mert a jellegzetes pontok közti időköz megmarad.</button>
+            <p class="answer" aria-live="polite"></p>
+          </div>
+          <div class="sources"><strong>Forrás</strong>
+            <p>Wang, A. L.-C. (2003). <a href="https://zenodo.org/records/1416340" target="_blank"
+                rel="noopener noreferrer">An industrial-strength audio search algorithm.</a> Proceedings of the 4th
+              International Conference on Music Information Retrieval (ISMIR). A cikk az eredeti publikált eljárást
+              mutatja be, nem a mai alkalmazás teljes belső működését.</p>
+          </div><a class="btn secondary feedback-link" data-topic="shazam" href="#visszajelzes">Hasznos volt?
+            Visszajelzek →</a>
+        </div>
+      </article>
+      <article id="jpeg" class="article"><a class="back" href="#blog">← Vissza a cikkekhez</a>
+        <div class="article-head">
+          <div>
+            <div class="meta">02 /</div>
+            <h2>Mi történik egy képpel, amikor JPEG-be mented?</h2>
+            <p>A fotó mérete csökken, de még mindig felismerhető. Nézzük meg, mit csinál a diszkrét
+              koszinusztranszformáció, és hol veszítünk információt.</p>
+          </div>
+          <div class="number" aria-hidden="true">02.</div>
+        </div>
+        <div class="article-body">
+          <p>Biztos volt már olyan, hogy egy beadandóhoz fel kellett töltened egy képet, de túl nagy volt a fájl.
+            Átmentetted JPEG-be, és hirtelen sokkal kisebb lett. A kép első ránézésre szinte ugyanaz, mégsem ugyanannyi
+            helyet foglal. Hova tűnnek ilyenkor az adatok?</p>
+          <p>Az előző cikkben a hangot frekvenciákra bontottuk. A JPEG hasonló ötletet alkalmaz a képeknél, csak itt a
+            frekvencia azt mutatja meg, hogy a képen milyen gyorsan változik a világosság vagy a szín. A szokásos
+            veszteséges JPEG alapja a diszkrét koszinusztranszformáció, röviden DCT (Society for Imaging Science and
+            Technology, é. n.).</p>
+          <div class="pipeline">
+            <div class="step"><b>01 · Kép</b>Színátalakítás, 8 × 8-as blokkok</div>
+            <div class="step"><b>02 · DCT</b>Mintázatok együtthatói</div>
+            <div class="step"><b>03 · Kvantálás</b>Pontosság csökkentése</div>
+            <div class="step"><b>04 · Kódolás</b>Hatékony tárolás</div>
+          </div>
+          <h3>1. A képek valójában számok</h3>
+          <p>Egy 1920 × 1080 pixeles színes képnek 2 073 600 képpontja van. Ha minden pixel három, egyenként egybájtos
+            RGB-értéket tartalmaz (vörös, zöld, kék), akkor ez tömörítés nélkül 6 220 800 bájt, vagyis körülbelül 6,22
+            MB. És ebben még a fájl fejlécét sem számoltuk bele.</p>
+          <p>A JPEG általában a világosságot (Y) és a színinformációt (Cb, Cr) külön kezeli. A szemünk többnyire
+            érzékenyebb a világosság változásaira, mint a finom színkülönbségekre, ezért a színkomponensek felbontása
+            gyakran csökkenthető. Ezután minden komponens adatait 8 × 8-as blokkokban dolgozzuk fel.</p>
+          <h3>2. Mi az a diszkrét koszinusztranszformáció?</h3>
+          <p>Egy 8 × 8-as blokk 64 számból áll. A DCT ezt a 64 értéket alakítja át 64 együtthatóvá. Ahelyett, hogy
+            közvetlenül a pixelek értékeit tárolnánk, megmondjuk, mennyi van a blokkban különböző koszinusz alakú
+            mintázatokból.</p>
+          <p>Az első, DC-nek nevezett együttható a blokk átlagos szintjével arányos. A többi, AC-együttható a lassabb és
+            gyorsabb változásokat írja le. Egy majdnem egyszínű égen sok nagyfrekvenciás együttható közel nulla
+            lehet, míg egy betű vagy éles vonal több gyors változást tartalmaz.</p>
+          <div class="callout">
+            <p><strong>Kapcsolat a Fourier-transzformációval:</strong> mindkét módszer rezgésszerű alapminták
+              segítségével írja le az adatokat. A DCT koszinusz alapfüggvényeket használ. A lényeg itt is ugyanaz: más
+              nézőpontból könnyebb meglátni, mely részek hordoznak sok információt.</p>
+          </div>
+          <h3>3. Kvantálás: itt veszítünk a pontosságból</h3>
+          <p>A DCT önmagában még nem csökkenti a számok darabszámát. A kvantálásnál az együtthatókat különböző osztókkal
+            elosztjuk, és egész számra kerekítjük. A kisebb jelentőségű, gyakran magasabb frekvenciájú részleteknél
+            nagyobb osztót használhatunk, így sok együttható nullává válik.</p>
+          <div class="formula">q = kerekítés(C / Q)<br>visszaállított együttható ≈ q · Q</div>
+          <p>Például ha C = 23 és Q = 10, akkor q = 2. A visszaállításkor 20-at kapunk 23 helyett. A különbség
+            elveszett, de lehet, hogy a kész képen ezt észre sem vesszük. Ha viszont túlságosan nagy osztókat
+            választunk, már fontos részletek is elvesznek.</p>
+          <div class="lab">
+            <div class="meta">Kísérlet 03 / Próbáld ki</div>
+            <h4>Mi lesz a 64 számból?</h4>
+            <p>Válassz egy szürkeárnyalatos 8 × 8-as blokkot, majd változtasd a kvantálás erősségét. Balra az eredeti
+              képpontértékek, jobbra a kerekített DCT-együtthatók jelennek meg.</p>
+            <div class="controls"><label class="control" for="pattern">Blokk mintázata<select id="pattern"
+                  style="padding:8px;border:1px solid #bdc9c1;border-radius:8px;background:white">
+                  <option value="smooth">Lassú átmenet</option>
+                  <option value="edge">Éles függőleges él</option>
+                  <option value="detail">Apró részletek</option>
+                </select></label><label class="control" for="quant">Kvantálási szorzó: <output
+                  id="quantv">1,0×</output><input type="range" id="quant" min="1" max="10" value="2" step="1"></label>
+            </div>
+            <div class="matrixes">
+              <div>
+                <div class="matrix-title">Eredeti pixelértékek (0–255)</div>
+                <div class="matrix" id="pixel-grid"></div>
+              </div>
+              <div>
+                <div class="matrix-title">Kvantált DCT-együtthatók</div>
+                <div class="matrix" id="coeff-grid"></div>
+              </div>
+            </div>
+            <div class="statgrid">
+              <div class="stat"><small>Nullák száma</small><strong id="zero-count">–</strong></div>
+              <div class="stat"><small>Nem nulla</small><strong id="nonzero-count">–</strong></div>
+              <div class="stat"><small>Átlagos pixelhiba</small><strong id="dct-error">–</strong></div>
+            </div>
+            <div class="compare">
+              <figure>
+                <figcaption>Eredeti blokk (nagyítva)</figcaption><canvas id="dct-original" width="240" height="160"
+                  aria-label="Eredeti szürkeárnyalatos blokk"></canvas>
+              </figure>
+              <figure>
+                <figcaption>Visszaállított blokk (nagyítva)</figcaption><canvas id="dct-recon" width="240" height="160"
+                  aria-label="Visszaállított szürkeárnyalatos blokk"></canvas>
+              </figure>
+            </div><span class="lab-status" id="dct-result" aria-live="polite"></span>
+            <p class="fine" style="margin-top:10px"></p>
+          </div>
+          <h3>4. A nullákból kisebb fájl lesz</h3>
+          <p>Ha a kvantálás után sok nulla keletkezik, a JPEG ügyesen kihasználja ezt. Az együtthatókat cikkcakkos
+            sorrendben járja be, amely az alacsonyabb frekvenciák felől halad a magasabbak felé. A
+            nullasorozatok rövidebben leírhatók, a gyakran előforduló jelölések pedig rövidebb kódokat kaphatnak
+            (például Huffman-kódolással). Ez a rész már veszteségmentes: nem dob el újabb adatot.</p>
+          <p>Megnyitáskor a dekódoló visszaolvassa az együtthatókat, visszaskálázza őket, és az inverz DCT segítségével
+            újra összeállítja a pixeleket. A kvantálás során elveszett pontosságot viszont nem tudja visszavarázsolni.
+          </p>
+          <div class="lab">
+            <div class="meta">Kísérlet 04 / Próbáld ki</div>
+            <h4>Te mennyire tömörítenéd ezt a képet?</h4>
+            <p>A böngésződ valódi JPEG-fájlt készít az eredeti képpontokból. Húzd le a minőséget, figyeld a méretet és
+              az apró részleteket, vagy próbáld ki a saját képeddel!</p><label class="control"
+              for="quality">JPEG-minőség: <output id="qualityv">75%</output><input type="range" id="quality" min="1"
+                max="100" value="75"></label>
+            <div class="lab-actions"><label class="control" for="upload">Saját kép (PNG, JPEG vagy WebP; max. 15
+                MB)<input class="file" type="file" id="upload" accept="image/png,image/jpeg,image/webp"></label><button
+                type="button" class="btn secondary" id="sample-reset">Mintakép visszaállítása</button></div>
+            <div class="compare">
+              <figure>
+                <figcaption>Eredeti képpontok</figcaption><canvas id="original" width="480" height="320"
+                  aria-label="Eredeti mintakép"></canvas>
+              </figure>
+              <figure>
+                <figcaption>Tömörített JPEG</figcaption><canvas id="compressed" width="480" height="320"
+                  aria-label="JPEG tömörítés eredménye"></canvas>
+              </figure>
+            </div>
+            <div class="statgrid">
+              <div class="stat"><small>Nyers RGB-adat</small><strong id="raw-size">–</strong></div>
+              <div class="stat"><small>JPEG-fájl</small><strong id="jpeg-size">–</strong></div>
+              <div class="stat"><small>RGB-hez képest</small><strong id="reduction">–</strong></div>
+            </div>
+            <div class="lab-actions"><button type="button" id="download-jpeg" disabled>JPEG mentése ↓</button><button
+                type="button" class="btn secondary" id="zoom-jpeg" aria-pressed="false">Részlet nagyítása</button></div>
+            <span class="lab-status" id="jpeg-result" aria-live="polite"></span>
+            <p class="fine" style="margin-top:10px">A méret a feldolgozott kép tömörítetlen RGB-adataihoz viszonyít, nem
+              az eredeti fájl méretéhez. A saját képet a böngésző legfeljebb 1200 képpontos oldalhosszra méretezi; nem
+              tölti fel szerverre. A minőségi százalék a böngésző kódolójának beállítása, nem az információ
+              megmaradásának százaléka.</p>
+          </div>
+          <h3>5. Mikor jó választás a JPEG?</h3>
+          <p>Fotókhoz általában jó, mert sok természetes, fokozatos átmenet van bennük. Képernyőképekhez, apró szöveghez
+            és éles vonalú rajzokhoz gyakran jobb a veszteségmentes PNG. Erős JPEG-tömörítésnél feltűnhetnek a 8 × 8-as
+            blokkok határai, elmosódhatnak az élek, és furcsa minták jelenhetnek meg mellettük. A már tömörített JPEG
+            újbóli, veszteséges mentése tovább ronthatja a képet.</p>
+          <div class="callout">
+            <p><strong>Amit ebből érdemes megjegyezni:</strong> a JPEG azért tud helyet spórolni, mert a képet olyan
+              összetevőkre bontja, amelyeknél könnyebb eldönteni, mely részletek pontosságán engedhetünk. A DCT az
+              ábrázolást változtatja meg, a kvantálás csökkenti a pontosságot, a kódolás pedig a fájl méretét.</p>
+          </div>
+          <div class="quiz" data-quiz>
+            <h4>Gyors kérdés: a JPEG melyik művelete okozza a DCT-együtthatók pontosságvesztését?</h4><button
+              type="button" data-correct="false">Maga a koszinusztranszformáció.</button><button type="button"
+              data-correct="true">A kvantálás és a kerekítés.</button><button type="button" data-correct="false">A
+              Huffman-kódolás.</button>
+            <p class="answer" aria-live="polite"></p>
+          </div>
+          <div class="sources"><strong>Források és továbbolvasás</strong>
+            <p>Society for Imaging Science and Technology. (é. n.). <a
+                href="https://www.imaging.org/IST/Resources/Tutorials/Inside_JPEG.aspx?hkey=f9946f90-9f14-452d-897c-ac1612116e2d"
+                target="_blank" rel="noopener noreferrer">What is inside a JPEG file.</a></p>
+            <p>Stanford University. (é. n.). <a
+                href="https://stanford.edu/~wandell/data/isetcam/ip/t_ipJPEGMonochrome.html" target="_blank"
+                rel="noopener noreferrer">Introduction to JPEG compression, monochrome case.</a></p>
+          </div><a class="btn secondary feedback-link" data-topic="jpeg" href="#visszajelzes">Hasznos volt? Visszajelzek
+            →</a>
+        </div>
+      </article>
+    </section>
+    <section id="visszajelzes" class="section">
+      <div class="wrap feedback-grid">
+        <div class="feedback-copy">
+          <div class="eyebrow">A te véleményed számít</div>
+          <h2 class="section-title">Érthetőbb lett?</h2>
+          <p class="section-sub">Ezt az oldalt hallgatóként azért készítettem, hogy ne csak a képleteket lássuk. Ha
+            elolvastad valamelyik cikket, sokat segítesz egy rövid, név nélküli visszajelzéssel. Ha hibát találsz, azt
+            is írd meg!</p>
+          <div class="callout">
+            <p>A cél, hogy kiderüljön, mi volt érthető, és min lehetne javítani. Bátran jelezz vissza!
+            </p>
+          </div>
+        </div>
+        <form id="feedback-form" class="form-card">
+          <div class="field"><label for="topic">Melyik cikket olvastad?</label><select name="topic" id="topic" required>
+              <option value="">Válassz egyet…</option>
+              <option value="shazam">Zenefelismerés / Shazam</option>
+              <option value="jpeg">JPEG-tömörítés</option>
+              <option value="both">Mindkettőt</option>
+            </select></div>
+          <fieldset>
+            <legend>Mennyire voltál elégedett a cikkel?</legend>
+            <div class="ratings"><label><input type="radio" name="satisfaction" value="1"
+                  required><span>1</span></label><label><input type="radio" name="satisfaction"
+                  value="2"><span>2</span></label><label><input type="radio" name="satisfaction"
+                  value="3"><span>3</span></label><label><input type="radio" name="satisfaction"
+                  value="4"><span>4</span></label><label><input type="radio" name="satisfaction"
+                  value="5"><span>5</span></label></div>
+            <div class="rating-ends"><span>Egyáltalán nem</span><span>Nagyon</span></div>
+          </fieldset>
+          <fieldset>
+            <legend>Mennyivel érted jobban a témát az olvasás után?</legend>
+            <div class="ratings"><label><input type="radio" name="understanding" value="1"
+                  required><span>1</span></label><label><input type="radio" name="understanding"
+                  value="2"><span>2</span></label><label><input type="radio" name="understanding"
+                  value="3"><span>3</span></label><label><input type="radio" name="understanding"
+                  value="4"><span>4</span></label><label><input type="radio" name="understanding"
+                  value="5"><span>5</span></label></div>
+            <div class="rating-ends"><span>Nem segített</span><span>Sokat segített</span></div>
+          </fieldset>
+          <div class="field"><label for="comment">Mi tetszett, mit változtatnál? (nem kötelező)</label><textarea
+              id="comment" name="comment" rows="4" maxlength="1000"
+              placeholder="Írd meg, ha valami nem volt világos, vagy hibát találtál…"></textarea><small
+              class="fine">Kérlek, ne adj meg nevet, e-mail-címet vagy egyéb személyes adatot.</small></div><button
+            id="submit-feedback" type="submit">Visszajelzés küldése →</button>
+          <p id="form-status" class="form-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+    <section id="rolam" class="section">
+      <div class="wrap">
+        <div class="about">
+          <div>
+            <div class="eyebrow">Az AlkalMAzd mögött</div>
+            <h2 class="section-title" style="font-size:30px">Diáktól, diákoknak.</h2>
+            <p>Az egyetemen sok mindent megtanulunk, de néha csak később áll össze, hogy mire jó. Az AlkalMAzd egy
+              hallgatói tutorálási projekt, amely ezt a távolságot próbálja csökkenteni.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <div><a class="logo" href="#kezdolap" style="font-size:22px">Alkal<span>MA</span>zd<span>.</span></a>
+          <p>Tanuld meg, alkalmazd ma!</p>
+        </div>
+        <div>Hallgatói projekt · 2026/27. őszi félév<br>Óbudai Egyetem · Tutorálás</div>
+      </div>
+    </div>
+    </div>
+  </footer>
+  <script>
+    'use strict';
+    const $ = id => document.getElementById(id), hu = (n, d = 0) => Number(n).toLocaleString('hu-HU', { minimumFractionDigits: d, maximumFractionDigits: d });
+    function rng(seed) { return () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; } }
+    function ctx(id) { return $(id).getContext('2d'); }
+    function grid(c, x0, y0, w, h, cols, rows) { c.strokeStyle = '#d9e3da'; c.lineWidth = 1; for (let i = 0; i <= cols; i++) { let x = x0 + w * i / cols; c.beginPath(); c.moveTo(x, y0); c.lineTo(x, y0 + h); c.stroke() } for (let j = 0; j <= rows; j++) { let y = y0 + h * j / rows; c.beginPath(); c.moveTo(x0, y); c.lineTo(x0 + w, y); c.stroke() } }
+    function axisText(c, s, x, y, align = 'left') { c.fillStyle = '#52686a'; c.font = '12px system-ui'; c.textAlign = align; c.fillText(s, x, y) }
+    function waveData() { let a = +$('f1').value, b = +$('f2').value, amp = +$('amp').value / 100, noise = +$('noise').value / 100, r = rng(413), s = Array.from({ length: 400 }, (_, i) => Math.sin(2 * Math.PI * a * i / 4000) + amp * Math.sin(2 * Math.PI * b * i / 4000) + noise * (r() * 2 - 1)); return { a, b, amp, noise, s } }
+    function drawWave() { const { a, b, amp, noise, s } = waveData(); $('f1v').textContent = a + ' Hz'; $('f2v').textContent = b + ' Hz'; $('ampv').textContent = hu(amp * 100) + '%'; $('noisev').textContent = hu(noise * 100) + '%'; let c = ctx('wave'); c.clearRect(0, 0, 720, 190); grid(c, 45, 10, 660, 150, 6, 4); for (let i = 0; i <= 6; i++)axisText(c, i * 5 + '', 45 + 110 * i, 177, 'center'); axisText(c, 'ms', 710, 177, 'right'); axisText(c, '0', 36, 89, 'right'); c.strokeStyle = '#086858'; c.lineWidth = 2.2; c.beginPath(); for (let i = 0; i < 121; i++) { let x = 45 + i * 660 / 120, y = 85 - s[i] * 75 / (1 + amp + noise); i ? c.lineTo(x, y) : c.moveTo(x, y) } c.stroke(); let mags = []; for (let k = 0; k <= 100; k++) { let re = 0, im = 0; for (let n = 0; n < s.length; n++) { let t = 2 * Math.PI * k * n / s.length; re += s[n] * Math.cos(t); im -= s[n] * Math.sin(t) } mags.push(2 * Math.hypot(re, im) / s.length) } c = ctx('spectrum'); c.clearRect(0, 0, 720, 190); grid(c, 45, 10, 660, 150, 5, 4); for (let i = 0; i <= 5; i++)axisText(c, i * 200 + '', 45 + 132 * i, 177, 'center'); axisText(c, 'Hz', 716, 177, 'right'); let max = Math.max(1.05, ...mags); for (let k = 0; k < mags.length; k++) { let h = mags[k] / max * 145; c.fillStyle = k * 10 === a || k * 10 === b ? '#086858' : '#9ab9aa'; c.fillRect(45 + k * 6.6 - 2, 160 - h, 4, h) } $('wave-result').textContent = a === b ? 'A két azonos frekvencia egy csúcsban jelenik meg.' : amp === 0 ? 'A második hang eltűnt: a fő csúcs ' + a + ' Hz-en van.' : 'A két jellegzetes csúcs ' + a + ' Hz és ' + b + ' Hz. A zaj további kisebb összetevőket adhat.' }
+    for (let id of ['f1', 'f2', 'amp', 'noise']) $(id).addEventListener('input', drawWave); $('wave-reset').onclick = () => { for (const [id, v] of Object.entries({ f1: 220, f2: 440, amp: 60, noise: 0 })) $(id).value = v; drawWave() }; let audioContext = null; $('listen').onclick = async () => { try { audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)(); await audioContext.resume(); const { a, b, amp, noise } = waveData(), sr = audioContext.sampleRate, buf = audioContext.createBuffer(1, sr, sr), out = buf.getChannelData(0), r = rng(17); for (let i = 0; i < out.length; i++) { let fade = Math.min(1, i / (sr * .035), (out.length - i - 1) / (sr * .035)); out[i] = .15 * fade * (Math.sin(2 * Math.PI * a * i / sr) + amp * Math.sin(2 * Math.PI * b * i / sr) + noise * (r() * 2 - 1)) / (1 + amp + noise) } const node = audioContext.createBufferSource(); node.buffer = buf; node.connect(audioContext.destination); node.start(); $('listen').disabled = true; node.onended = () => { $('listen').disabled = false } } catch (e) { $('wave-result').textContent = 'A hang lejátszása ebben a böngészőben nem érhető el.' } };
+    let db = [], query = [], target = 4, round = 1; function newFinger() { const r = rng(873 + round++ * 25); target = 2 + Math.floor(r() * 11) * .5; db = []; for (let t = 0; t <= 12; t += .5) { db.push([t, 1 + Math.floor(r() * 7)]); if (r() > .55) db.push([t, 1 + Math.floor(r() * 7)]) } db = db.filter((p, i) => db.findIndex(q => q[0] === p[0] && q[1] === p[1]) === i); query = db.filter(p => p[0] >= target && p[0] <= target + 3).slice(0, 8).map(p => [p[0] - target, p[1]]); for (let i = 0; i < 3; i++) { let p = [Math.floor(r() * 7) * .5, 1 + Math.floor(r() * 7)]; if (!db.some(d => d[0] === p[0] + target && d[1] === p[1]) && !query.some(q => q[0] === p[0] && q[1] === p[1])) query.push(p) } $('offset').value = 0; drawFinger() }
+    function matches(off) { return query.filter(p => db.some(d => d[0] === p[0] + off && d[1] === p[1])).length }
+    function drawFinger() { let off = +$('offset').value, c = ctx('finger'); $('offsetv').textContent = hu(off, off % 1 ? 1 : 0) + ' mp'; c.clearRect(0, 0, 720, 330); let X = t => 45 + t / 12 * 660, Y = (f, base) => base + 105 - f * 13; for (let base of [35, 182]) { grid(c, 45, base, 660, 110, 12, 8); for (let t = 0; t <= 12; t += 2)axisText(c, t + ' s', X(t), base + 124, 'center') } axisText(c, 'ADATBÁZISBAN TÁROLT MINTA', 45, 21); axisText(c, 'FELVETT RÉSZLET + IDŐELTOLÁS', 45, 169); for (let f of [1, 4, 7]) { axisText(c, '' + f, 35, Y(f, 35) + 4, 'right'); axisText(c, '' + f, 35, Y(f, 182) + 4, 'right') } c.fillStyle = '#086858'; for (let [t, f] of db) { c.beginPath(); c.arc(X(t), Y(f, 35), 4.3, 0, 2 * Math.PI); c.fill() } c.fillStyle = '#d8f78b55'; c.fillRect(X(off), 182, 3 / 12 * 660, 110); for (let [t, f] of query) { let hit = db.some(d => d[0] === t + off && d[1] === f); c.fillStyle = hit ? '#086858' : '#c47e32'; c.beginPath(); c.arc(X(t + off), Y(f, 182), 5, 0, 2 * Math.PI); c.fill(); if (hit) { c.strokeStyle = '#08685866'; c.setLineDash([3, 5]); c.beginPath(); c.moveTo(X(t + off), Y(f, 35)); c.lineTo(X(t + off), Y(f, 182)); c.stroke(); c.setLineDash([]) } } $('finger-result').textContent = matches(off) + ' / ' + query.length + ' pont egyezik. ' + (off === target ? 'Megtaláltad az eredeti eltolást! A megmaradó pontok zajból származnak.' : 'Keresd azt az eltolást, ahol a legtöbb egyezés jelentkezik.') }
+    $('offset').oninput = drawFinger; $('new-match').onclick = newFinger; $('auto-match').onclick = () => { let best = 0; for (let t = .5; t <= 8; t += .5)if (matches(t) > matches(best)) best = t; $('offset').value = best; drawFinger() };
+    const Q = [16, 11, 10, 16, 24, 40, 51, 61, 12, 12, 14, 19, 26, 58, 60, 55, 14, 13, 16, 24, 40, 57, 69, 56, 14, 17, 22, 29, 51, 87, 80, 62, 18, 22, 37, 56, 68, 109, 103, 77, 24, 35, 55, 64, 81, 104, 113, 92, 49, 64, 78, 87, 103, 121, 120, 101, 72, 92, 95, 98, 112, 100, 103, 99], alpha = k => k === 0 ? 1 / Math.sqrt(2) : 1, cos = Array.from({ length: 8 }, (_, u) => Array.from({ length: 8 }, (_, x) => Math.cos((2 * x + 1) * u * Math.PI / 16)));
+    function renderMatrix(id, arr, isPixel) { const node = $(id); node.replaceChildren(); let max = Math.max(1, ...arr.map(Math.abs)); arr.forEach(v => { let e = document.createElement('span'); e.className = 'cell'; e.textContent = v; if (isPixel) { e.style.background = `rgb(${v},${v},${v})`; e.style.color = v < 125 ? 'white' : '#152b30' } else { let opacity = Math.min(.85, .15 + Math.abs(v) / max * .7); e.style.background = v === 0 ? '#edf0e9' : `rgba(8,104,88,${opacity})`; e.style.color = opacity > .5 ? 'white' : '#153b39' } node.append(e) }) }
+    function paintBlock(id, arr) { let c = ctx(id); c.clearRect(0, 0, 240, 160); for (let y = 0; y < 8; y++)for (let x = 0; x < 8; x++) { let v = arr[y * 8 + x]; c.fillStyle = `rgb(${v},${v},${v})`; c.fillRect(40 + x * 20, y * 20, 20, 20) } }
+    function drawDCT() { let p = $('pattern').value, s = +$('quant').value / 2, r = rng(9), pixels = Array.from({ length: 64 }, (_, i) => { let x = i % 8, y = Math.floor(i / 8); return p === 'smooth' ? Math.round(75 + x * 13 + y * 5) : p === 'edge' ? (x < 3 ? 48 : 210) : Math.round(65 + 125 * ((x + y) % 2) + r() * 60) }), coef = [], q = []; for (let v = 0; v < 8; v++)for (let u = 0; u < 8; u++) { let z = 0; for (let y = 0; y < 8; y++)for (let x = 0; x < 8; x++)z += (pixels[y * 8 + x] - 128) * cos[u][x] * cos[v][y]; coef.push(.25 * alpha(u) * alpha(v) * z) } let div = Q.map(n => Math.max(1, Math.round(n * s))); q = coef.map((v, i) => Math.sign(v) * Math.round(Math.abs(v) / div[i])); let recon = []; for (let y = 0; y < 8; y++)for (let x = 0; x < 8; x++) { let z = 0; for (let v = 0; v < 8; v++)for (let u = 0; u < 8; u++)z += .25 * alpha(u) * alpha(v) * q[v * 8 + u] * div[v * 8 + u] * cos[u][x] * cos[v][y]; recon.push(Math.max(0, Math.min(255, Math.round(z + 128)))) } let zeros = q.filter(v => v === 0).length, mae = recon.reduce((sum, v, i) => sum + Math.abs(v - pixels[i]), 0) / 64; renderMatrix('pixel-grid', pixels, true); renderMatrix('coeff-grid', q, false); paintBlock('dct-original', pixels); paintBlock('dct-recon', recon); $('quantv').textContent = hu(s, 1) + '×'; $('zero-count').textContent = zeros + '/64'; $('nonzero-count').textContent = 64 - zeros; $('dct-error').textContent = hu(mae, 1); $('dct-result').textContent = 'A 64 együtthatóból ' + zeros + ' nulla. A kerekítés miatt a visszaállított képpontok átlagosan ' + hu(mae, 1) + ' világossági egységgel térnek el.' }
+    $('quant').oninput = drawDCT; $('pattern').onchange = drawDCT;
+    let source = document.createElement('canvas'), decoded = null, blob = null, version = 0, zoom = false, timer; function makeSample() { source.width = 720; source.height = 480; let c = source.getContext('2d'), g = c.createLinearGradient(0, 0, 0, 480); g.addColorStop(0, '#2d536d'); g.addColorStop(.58, '#fac58e'); g.addColorStop(1, '#2a645d'); c.fillStyle = g; c.fillRect(0, 0, 720, 480); c.fillStyle = '#ffebae'; c.beginPath(); c.arc(535, 134, 48, 0, Math.PI * 2); c.fill(); function hills(points, col) { c.fillStyle = col; c.beginPath(); c.moveTo(0, 480); points.forEach(([x, y]) => c.lineTo(x, y)); c.lineTo(720, 480); c.closePath(); c.fill() } hills([[0, 260], [110, 156], [175, 230], [285, 110], [390, 250], [510, 200], [625, 286], [720, 190]], '#547f81'); hills([[0, 335], [100, 285], [210, 330], [360, 230], [460, 315], [590, 255], [720, 320]], '#275f59'); hills([[0, 403], [130, 345], [230, 380], [410, 326], [540, 395], [720, 350]], '#173d3c'); let r = rng(257); for (let i = 0; i < 1900; i++) { let x = r() * 720, y = 320 + r() * 160, h = 2 + r() * 13; c.strokeStyle = i % 3 ? '#7d9d65' : '#c3a964'; c.globalAlpha = .15 + r() * .45; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 2, y - h); c.stroke() } c.globalAlpha = 1; c.fillStyle = '#f8eed3'; c.font = 'bold 30px system-ui'; c.fillText('AlkalMAzd', 32, 435); c.font = '15px system-ui'; c.fillText('KIS RÉSZLETEK, NAGY ÖTLETEK', 32, 457); let im = c.getImageData(0, 0, 720, 480); for (let i = 0; i < im.data.length; i += 4) { let n = (r() - .5) * 8; for (let j = 0; j < 3; j++)im.data[i + j] += n } c.putImageData(im, 0, 0); encode() }
+    function displayImage(id, img) { let canvas = $(id), c = canvas.getContext('2d'), w = img.width || img.naturalWidth, h = img.height || img.naturalHeight; canvas.width = 480; canvas.height = 320; c.fillStyle = '#e6e9e4'; c.fillRect(0, 0, 480, 320); let sx = 0, sy = 0, sw = w, sh = h; if (zoom) { sw = w * .33; sh = h * .33; sx = (w - sw) * .23; sy = (h - sh) * .92 } let ratio = Math.min(480 / sw, 320 / sh), dw = sw * ratio, dh = sh * ratio; c.imageSmoothingEnabled = !zoom; c.drawImage(img, sx, sy, sw, sh, (480 - dw) / 2, (320 - dh) / 2, dw, dh) }
+    function formatBytes(n) { return n >= 1000000 ? hu(n / 1000000, 2) + ' MB' : hu(n / 1000, 1) + ' kB' }
+    function encode() { let v = ++version, q = +$('quality').value; $('qualityv').textContent = q + '%'; $('download-jpeg').disabled = true; blob = null; displayImage('original', source); $('jpeg-result').textContent = 'JPEG előállítása…'; source.toBlob(async b => { if (v !== version || !b) return; try { let bitmap = await createImageBitmap(b); if (v !== version) { bitmap.close(); return } if (decoded && decoded.close) decoded.close(); decoded = bitmap; blob = b; displayImage('compressed', decoded); let raw = source.width * source.height * 3; $('raw-size').textContent = formatBytes(raw); $('jpeg-size').textContent = formatBytes(b.size); $('reduction').textContent = hu((1 - b.size / raw) * 100, 1) + '%'; $('jpeg-result').textContent = source.width + ' × ' + source.height + ' pixel · ' + hu(b.size) + ' bájt. ' + (q < 25 ? 'Figyeld a betűket és a blokkok határait!' : 'Próbáld összehasonlítani alacsonyabb minőséggel is.'); $('download-jpeg').disabled = false } catch (e) { $('jpeg-result').textContent = 'A JPEG előállítása nem sikerült.' } }, 'image/jpeg', q / 100) }
+    $('quality').oninput = () => { $('qualityv').textContent = $('quality').value + '%'; clearTimeout(timer); version++; blob = null; $('download-jpeg').disabled = true; timer = setTimeout(encode, 100) }; $('sample-reset').onclick = () => { $('upload').value = ''; makeSample() }; $('zoom-jpeg').onclick = () => { zoom = !zoom; $('zoom-jpeg').setAttribute('aria-pressed', String(zoom)); $('zoom-jpeg').textContent = zoom ? 'Teljes kép' : 'Részlet nagyítása'; displayImage('original', source); if (decoded) displayImage('compressed', decoded) }; $('upload').onchange = async e => { let f = e.target.files[0]; if (!f) return; if (f.size > 15 * 1024 * 1024 || !['image/png', 'image/jpeg', 'image/webp'].includes(f.type)) { $('jpeg-result').textContent = 'Válassz legfeljebb 15 MB-os PNG, JPEG vagy WebP képet.'; return } try { let img = await createImageBitmap(f), ratio = Math.min(1, 1200 / Math.max(img.width, img.height)); source.width = Math.max(1, Math.round(img.width * ratio)); source.height = Math.max(1, Math.round(img.height * ratio)); let c = source.getContext('2d'); c.fillStyle = 'white'; c.fillRect(0, 0, source.width, source.height); c.drawImage(img, 0, 0, source.width, source.height); img.close(); encode() } catch (err) { $('jpeg-result').textContent = 'A képet nem sikerült megnyitni.' } }; $('download-jpeg').onclick = () => { if (!blob) return; let a = document.createElement('a'), url = URL.createObjectURL(blob); a.href = url; a.download = 'alkalmazd-tomoritett.jpg'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 2000) };
+    for (let quiz of document.querySelectorAll('[data-quiz]')) for (let b of quiz.querySelectorAll('button')) b.onclick = () => { quiz.querySelectorAll('button').forEach(x => x.classList.remove('correct', 'wrong')); let ok = b.dataset.correct === 'true'; b.classList.add(ok ? 'correct' : 'wrong'); quiz.querySelector('.answer').textContent = ok ? 'Pontosan! Ez a módszer egyik kulcsötlete.' : 'Nem egészen. Próbálkozz újra, vagy nézd meg a fenti magyarázatot.' }; for (let a of document.querySelectorAll('.feedback-link')) a.onclick = () => { $('topic').value = a.dataset.topic };
+    let online = false; async function api(path, body, method = 'POST') { let res = await fetch('/api/' + path, { method, headers: { 'Content-Type': 'application/json' }, ...(body ? { body: JSON.stringify(body) } : {}) }); if (!res.ok) throw Error('HTTP ' + res.status); return res.json() }
+    async function recordVisit(id) { await api('visit', { id }); $('analytics-status').textContent = 'A mérés aktív.' }
+    async function checkServer() { if (location.protocol === 'file:') { $('form-status').textContent = 'Helyi előnézet: a visszajelzés nem kerül központi adatbázisba.'; $('analytics-status').textContent = 'Helyi előnézet, nincs látogatottságmérés.'; return } try { let data = await api('health', null, 'GET'); online = data.ok === true } catch (e) { online = false } if (!online) { $('form-status').textContent = 'A visszajelzési szerver nem elérhető.'; return } try { let id = localStorage.getItem('alkalmazd-visitor-v1'); if (id) await recordVisit(id) } catch (e) { $('analytics-status').textContent = 'A látogatás rögzítése nem sikerült.' } }
+    $('analytics-yes').onclick = async () => { if (!online) { $('analytics-status').textContent = 'A központi mérés csak a szerveres változatban működik.'; return } try { let id = localStorage.getItem('alkalmazd-visitor-v1'); if (!id) { id = crypto.randomUUID ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join(''); localStorage.setItem('alkalmazd-visitor-v1', id) } await recordVisit(id) } catch (e) { $('analytics-status').textContent = 'A mérés nem sikerült.' } };
+    $('analytics-no').onclick = async () => { try { let id = localStorage.getItem('alkalmazd-visitor-v1'); if (id && online) await api('withdraw', { id }); if (id && !online) { $('analytics-status').textContent = 'A szerver nem elérhető; próbáld újra később.'; return } localStorage.removeItem('alkalmazd-visitor-v1'); $('analytics-status').textContent = 'A mérés nincs bekapcsolva.' } catch (e) { $('analytics-status').textContent = 'A visszavonás nem sikerült, próbáld újra.' } };
+    $('feedback-form').onsubmit = async e => { e.preventDefault(); if (!online) { $('form-status').textContent = 'Ez előnézet vagy a szerver nem elérhető; a válasz nem lett beküldve.'; return } let b = $('submit-feedback'); b.disabled = true; let data = Object.fromEntries(new FormData(e.target)); data.satisfaction = +data.satisfaction; data.understanding = +data.understanding; try { await api('feedback', data); e.target.reset(); $('form-status').textContent = 'Köszönöm! A visszajelzésed megérkezett.' } catch (err) { $('form-status').textContent = 'A beküldés nem sikerült. Próbáld meg újra.' } finally { b.disabled = false } };
+    drawWave(); newFinger(); drawDCT(); makeSample(); checkServer();
+  </script>
+</body>
+
+</html>
